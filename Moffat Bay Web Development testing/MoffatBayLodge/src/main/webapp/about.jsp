@@ -45,6 +45,7 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
         <a href="reservations.jsp">My Reservations</a>
         <a href="registration.html">Register</a>
         <a href="login.jsp">Login</a>
+        <a href="contact.jsp">Contact Us</a>
     </nav>
 </header>
 
@@ -111,6 +112,7 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
         <a href="index.jsp">Home</a>
         <a href="about.jsp">About Us</a>
         <a href="attractions.html">Attractions</a>
+        <a href="contact.jsp">Contact Us</a>
     </div>
 
     <!-- Social Media -->

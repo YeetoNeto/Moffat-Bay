@@ -32,6 +32,7 @@
             <a href="about.jsp">About Us</a>
             <a href="#accommodations">Accommodations</a>
             <a href="#activities">Activities</a>
+            <a href="contact.jsp">Contact Us</a>
         </nav>
     </header>
 
@@ -116,6 +117,7 @@
             <h3>Quick Links</h3>
             <a href="index.jsp">Home</a>
             <a href="about.html">About Us</a>
+            <a href="contact.jsp">Contact Us</a>
         </div>
 
         <div class="social-media">
