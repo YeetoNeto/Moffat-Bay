@@ -36,6 +36,7 @@ CREATE TABLE Room_Types (
     room_type_id INT PRIMARY KEY AUTO_INCREMENT,
     room_type_name VARCHAR(50),
     description VARCHAR(255),
+    image_path VARCHAR(255),
     nightly_rate DECIMAL(10,2),
     max_guests INT
 );
@@ -50,6 +51,7 @@ CREATE TABLE Reservations (
     number_of_guests INT,
     reservation_status VARCHAR(20),
     total_price DECIMAL(10,2),
+    special_requests VARCHAR(500),
     FOREIGN KEY (account_id)
         REFERENCES Users(account_id),
     FOREIGN KEY (room_type_id)

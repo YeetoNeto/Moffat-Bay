@@ -54,11 +54,14 @@ public class databaseInfo {
 		String url = System.getenv("MOFFAT_DB_URL");
 		String username = System.getenv("MOFFAT_DB_USER");
 		String password = System.getenv("MOFFAT_DB_PASSWORD");
+		Connection conn = null;
+		java.sql.PreparedStatement ps = null;
+		ResultSet rs = null;
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
-			Connection conn = DriverManager.getConnection(url,username, password);
-			String sql = "INSERT INTO reservations " + "(account_id, room_type_id, check_in_date, check_out_date, " + "number_of_guests, reservation_status, total_price) " + "VALUES (?, ?, ?, ?, ?, ?, ?)";
-			java.sql.PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+			conn = DriverManager.getConnection(url,username, password);
+			String sql = "INSERT INTO reservations " + "(account_id, room_type_id, check_in_date, check_out_date, " + "number_of_guests, reservation_status, total_price, special_requests) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+			ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			ps.setInt(1, accountId);
 			ps.setInt(2, roomTypeId);
 			ps.setDate(3, java.sql.Date.valueOf(date1));
@@ -66,17 +69,16 @@ public class databaseInfo {
 			ps.setInt(5, guests);
 			ps.setString(6, status);
 			ps.setBigDecimal(7, total);
+			ps.setString(8, requests);
 
 			ps.executeUpdate();
-
+			
 			// Retrieve generated reservation ID
-			ResultSet rs = ps.getGeneratedKeys();
+			rs = ps.getGeneratedKeys();
 			if (rs.next()) {
-				conn.close();
 				return rs.getInt(1);
 			} 
 			else {
-				conn.close();
 				System.out.println("Reservation not found!");
 			    return -1;
 			}
@@ -86,6 +88,15 @@ public class databaseInfo {
 		} catch (SQLException e) {
 			e.printStackTrace();
 			return -3;
+		} finally {
+			try {
+		        if (rs != null) rs.close();
+		        if (ps != null) ps.close();
+		        if (conn != null) conn.close();
+
+		    } catch (SQLException e) {
+		    	e.printStackTrace();
+		    }
 		}
 		
 	}

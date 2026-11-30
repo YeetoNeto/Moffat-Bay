@@ -17,7 +17,7 @@ public class RoomTypeDAO {
         List<RoomType> rooms = new ArrayList<>();
 
         String sql = "SELECT room_type_id, room_type_name, " +
-                     "description, nightly_rate, max_guests " +
+                     "description, nightly_rate, max_guests, image_path " +
                      "FROM Room_Types ORDER BY room_type_id";
 
         try (Connection connection = DatabaseConnection.getConnection();
@@ -30,7 +30,8 @@ public class RoomTypeDAO {
                     results.getString("room_type_name"),
                     results.getString("description"),
                     results.getDouble("nightly_rate"),
-                    results.getInt("max_guests")
+                    results.getInt("max_guests"),
+                    results.getString("image_path")
                 );
 
                 rooms.add(room);

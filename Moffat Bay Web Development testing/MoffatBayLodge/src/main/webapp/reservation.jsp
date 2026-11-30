@@ -38,7 +38,13 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     String date2 = request.getParameter("date2");
 
     String requests = request.getParameter("requests");
-	BigDecimal total = new BigDecimal(rooms.get(roomTypeId).getNightlyRate());
+	BigDecimal total = null;
+	for (RoomType room : rooms) {
+	    if (room.getRoomTypeId() == roomTypeId) {
+	        total = BigDecimal.valueOf(room.getNightlyRate());
+	        break;
+	    }
+	}
 
  // "Confirmed" is status we are skipping payment section
     int reservationId = database.addReservation(accountId, firstName, lastName, roomTypeId, numGuests, "Confirmed", date1, date2, requests, total);
@@ -78,7 +84,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     <main>
         <div class="reservation">
             <h2>Reservation Information</h2>
-            <form method="GET">
+            <form method="POST">
             
             <label for="firstName">First Name: </label>
             <input type="text" id="firstName" name="firstName">
@@ -94,6 +100,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
                 <option value="3">3 Guests</option>
                 <option value="4">4 Guests</option>
                 <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
             </select>
 
             <br><br>

@@ -34,9 +34,10 @@ INSERT INTO Room_Types
 (room_type_id, room_type_name, description,
  nightly_rate, max_guests)
 VALUES
-(1, 'Single', 'Room with one bed', 100.00, 2),
-(2, 'Double', 'Room with two beds', 150.00, 4),
-(3, 'Suite', 'Large suite with living area', 250.00, 6);
+(1, 'Double', 'Room with two single beds', 'Images/double.jpg', 126.00, 4),
+(2, 'Queen', 'Room with a queen bed', 'Images/queen.jpg', 141.75, 4),
+(3, 'Double Queen', 'Room with two queen beds','Images/queen-double.jpg', 157.5, 6),
+(4, 'King', 'Large suite with living area','Images/king.jpg', 168, 4);
 
 -- Reservations
 INSERT INTO Reservations

@@ -56,7 +56,7 @@
 		        <% for (RoomType room : rooms) { %>
 		            <div class="room">
 		                <h3><%= room.getRoomTypeName() %></h3>
-		                <p>Room image placeholder</p>
+		                <img src="<%= request.getContextPath() + "/" + room.getRoomImagePath() %>" alt="<%= room.getRoomTypeName() %>">
 		                <p><%= room.getDescription() %></p>
 		                <p>Nightly Rate: $<%= String.format("%.2f", room.getNightlyRate()) %></p>
 		                <p>Maximum Guests: <%= room.getMaxGuests() %></p>

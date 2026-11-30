@@ -38,6 +38,12 @@ public class Reservation {
 	public String getRoomType() {
 		return roomType;
 	}
+	public String getRoomImagePath() {
+		return imagePath;
+	}
+	public void setRoomImagePath(String image_path) {
+		this.imagePath = image_path;
+	}
 	public void setRoomType(String roomType) {
 		this.roomType = roomType;
 	}
@@ -82,6 +88,7 @@ public class Reservation {
 	private String specialRequests;
 	private String reservationStatus;
 	private BigDecimal totalPrice;
+	private String imagePath;
 	
 	public String getSpecialRequests() {
 	    return specialRequests;

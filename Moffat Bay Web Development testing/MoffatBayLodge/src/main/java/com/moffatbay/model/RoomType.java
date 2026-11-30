@@ -8,13 +8,15 @@ public class RoomType {
     private String description;
     private double nightlyRate;
     private int maxGuests;
+    private String imagePath;
 
     public RoomType(int roomTypeId, String roomTypeName,
                     String description, double nightlyRate,
-                    int maxGuests) {
+                    int maxGuests, String image_Path) {
         this.roomTypeId = roomTypeId;
         this.roomTypeName = roomTypeName;
         this.description = description;
+        this.imagePath = image_Path;
         this.nightlyRate = nightlyRate;
         this.maxGuests = maxGuests;
     }
@@ -25,6 +27,10 @@ public class RoomType {
 
     public String getRoomTypeName() {
         return roomTypeName;
+    }
+    
+    public String getRoomImagePath() {
+    	return imagePath;
     }
 
     public String getDescription() {

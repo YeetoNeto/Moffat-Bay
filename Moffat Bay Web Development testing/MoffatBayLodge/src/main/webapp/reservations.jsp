@@ -1,3 +1,50 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.sql.SQLException" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="com.moffatbay.dao.RoomTypeDAO" %>
+<%@ page import="com.moffatbay.model.RoomType" %>
+<%@ page import="java.math.BigDecimal" %>
+<%@ page import="database.ReservationDAO" %>
+<%@ page import="com.moffatbay.model.Reservation" %>
+<jsp:useBean id="database" class="database.databaseInfo" scope="session" />
+<%
+Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
+
+if (loggedIn == null || !loggedIn) {
+    response.sendRedirect("login.jsp");
+    return;
+}
+
+Integer accountId = (Integer) session.getAttribute("accountId");
+
+List<Reservation> reservations = new ArrayList<>();
+
+String search = request.getParameter("search");
+
+ReservationDAO reservationDAO = new ReservationDAO();
+
+if (accountId != null) {
+    try {
+        if (search != null && !search.trim().isEmpty()) {
+
+            reservations = reservationDAO.searchReservations(
+                accountId,
+                search.trim()
+            );
+
+        } else {
+
+            reservations = reservationDAO.getReservationsByAccountId(accountId);
+
+        }
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+}
+%>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,32 +69,50 @@
         </nav>
     </header>
     <main>
+    <div class="reservation-search">
+    <form action="reservations.jsp" method="GET">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by reservation ID or email..."
+            value="<%= request.getParameter("search") != null
+                ? request.getParameter("search") : "" %>"
+        >
+        <button type="submit">Search</button>
+        <button type="button" onclick="window.location.href='reservations.jsp'"> Clear Search </button>
+    </form>
+</div>
         <h2>Reservations</h2>
-        <section id="attractions-list" aria-label="Available activities">
-            <article class="attraction-card" id="hiking">
-                <div class="image-placeholder" role="img">Reservation image placeholder</div>
-               <h3>Reservation Dates</h3>
-                <p>Reservation Summary placeholder</p>
-                <p id="accommodations"><a href="reservationSummary.html">View Reservation Summary</a></p>
+        <section id="reservations-list" aria-label="Reservation">
+        <% if (reservations != null && !reservations.isEmpty()) { %>
+        <% for (Reservation reservation : reservations) { %>
+            <article class="reservations-card" id="<%= reservation.getReservationId() %>">
+            <div class="reservation-card-header">
+    			<h2>Reserved for <%= reservation.getFirstName() %> <%= reservation.getLastName() %></h2>
+				</div>
+				<div class="reservation-card-content">
+                <img class="reservation-image-placeholder"src="<%= request.getContextPath() + "/" + reservation.getRoomImagePath() %>"alt="Reservation room image">
+                <div class="reservations-info">
+               	<p><b>Check In: <%= reservation.getCheckIn()%></b></p>
+               	<p><b>Check Out: <%= reservation.getCheckOut() %></b></p>
+               	<p><b>Room Type: <%= reservation.getRoomType() %></b></p>
+				<p><b>Guests: <%= reservation.getNumberOfGuests() %></b></p>
+                </div>
+                <a class="view-reservation-btn" href="reservationSummary.jsp?reservationId=<%= reservation.getReservationId() %>"> View Reservation</a>
+                </div>
             </article>
-            <article class="attraction-card" id="kayaking">
-                <div class="image-placeholder" role="img">Reservation image placeholder</div>
-                <h3>Reservation Dates</h3>
-                <p>Reservation Summary placeholder</p>
-                <p id="accommodations"><a href="reservationSummary.html">View Reservation Summary</a></p>
-            </article>
-            <article class="attraction-card" id="whale-watching">
-                <div class="image-placeholder" role="img" >Reservation image placeholder</div>
-                <h3>Reservation Dates</h3>
-                <p>Reservation Summary placeholder</p>
-                <p id="accommodations"><a href="reservationSummary.html">View Reservation Summary</a></p>
-            </article>
-            <article class="attraction-card" id="scuba-diving">
-                <div class="image-placeholder" role="img" >Reservation image placeholder</div>
-                <h3>Reservation Dates</h3>
-                <p>Reservation Summary placeholder</p>
-                <p id="accommodations"><a href="reservationSummary.html">View Reservation Summary</a></p>
-            </article>
+           <%  
+           } 
+        }	
+        else{%>
+        	<% if (search != null && !search.trim().isEmpty()) { %>
+        <p>No reservations found matching your search.</p>
+    <% } else { %>
+        <p>You currently have no reservations.</p>
+    <% } %>
+<% } %>
+        
         </section>
     </main>
 
