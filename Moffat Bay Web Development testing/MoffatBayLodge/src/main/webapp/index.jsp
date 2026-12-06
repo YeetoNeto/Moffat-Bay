@@ -31,8 +31,9 @@
             <a href="index.jsp">Home</a>
             <a href="about.jsp">About Us</a>
             <a href="#accommodations">Accommodations</a>
-            <a href="#activities">Activities</a>
-            <a href="contact.jsp">Contact Us</a>
+            <a href="attractions.jsp">Attractions</a>
+            <a href="reservations.jsp">My Reservations</a>
+            <a href="login.jsp">Log in</a>
         </nav>
     </header>
 
@@ -71,21 +72,22 @@
             <h2>Activities</h2>
 
             <div class="activity">
-                <h3>Activity 1</h3>
-                <p>Activity image placeholder</p>
-                <p>Activity description placeholder</p>
+                <h3>Hiking</h3>
+                <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Hiking.jpg" %>"alt="Hiking image">
             </div>
 
             <div class="activity">
-                <h3>Activity 2</h3>
-                <p>Activity image placeholder</p>
-                <p>Activity description placeholder</p>
+                <h3>Kayaking</h3>
+                <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Kayaking.jpg" %>"alt="Kayaking image">
             </div>
 
             <div class="activity">
-                <h3>Activity 3</h3>
-                <p>Activity image placeholder</p>
-                <p>Activity description placeholder</p>
+                <h3>Whale Watching</h3>
+                <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Whale_Watching.jpg" %>"alt="Whale image ">
+            </div>
+            <div class="activity">
+                <h3>Scuba Diving</h3>
+                <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Scuba_Diving.jpg" %>"alt="Scuba Diving image with coral">
             </div>
         </section>
 
@@ -94,13 +96,14 @@
 
             <div class="location">
                 <h3>Our Location</h3>
-                <p>Map and location image placeholder</p>
+                <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Map.jpg" %>"alt="Map of the Moffat Bay Lodge area">
             </div>
 
             <div class="about">
                 <h3>About Moffat Bay Lodge</h3>
-                <p>Information and description placeholder</p>
-                <a href="about.html">Learn More About Us</a>
+                <p>Experience the beauty of Washington's San Juan Islands at Moffat Bay Lodge.
+                 Enjoy comfortable waterfront accommodations, breathtaking coastal scenery, and unforgettable outdoor adventures in the heart of the Pacific Northwest.</p>
+                <a href="about.jsp">Learn More About Us</a>
             </div>
         </section>
 
@@ -109,20 +112,24 @@
     <footer>
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>Address placeholder</p>
-            <p>Phone and email placeholder</p>
+            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Phone: (360) 519-5800</p>
+            <p>Email: moffatbaylodge@gmail.com</p>
         </div>
 
         <div class="quick-links">
             <h3>Quick Links</h3>
-            <a href="index.jsp">Home</a>
-            <a href="about.html">About Us</a>
+			<a href="index.jsp">Home</a>
+            <a href="about.jsp">About Us</a>
             <a href="contact.jsp">Contact Us</a>
+            <a href="attractions.jsp">Attractions</a>
         </div>
 
         <div class="social-media">
             <h3>Social Media</h3>
-            <p>Social media links placeholder</p>
+            <a href="https://x.com/moffat_bay460">Twitter/X</a>
+            <a href="https://www.instagram.com/moffat_bay460/">Instagram</a>
+            <a href="https://www.facebook.com/moffat_bay460/">Facebook</a>
         </div>
 
         <p class="copyright">&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>

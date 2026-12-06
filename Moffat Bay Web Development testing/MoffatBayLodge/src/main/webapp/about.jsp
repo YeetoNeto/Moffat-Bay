@@ -37,15 +37,12 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
     <h1>Moffat Bay Lodge</h1>
 
     <nav aria-label="Main navigation">
-        <a href="index.jsp">Home</a>
-        <a href="about.jsp" aria-current="page">About Us</a>
-        <a href="index.jsp#accommodations">Accommodations</a>
-        <a href="index.jsp#activities">Activities</a>
-        <a href="attractions.html">Attractions</a>
-        <a href="reservations.jsp">My Reservations</a>
-        <a href="registration.html">Register</a>
-        <a href="login.jsp">Login</a>
-        <a href="contact.jsp">Contact Us</a>
+         <a href="index.jsp">Home</a>
+            <a href="about.jsp">About Us</a>
+            <a href="index.jsp#accommodations">Accommodations</a>
+            <a href="attractions.jsp">Attractions</a>
+            <a href="reservations.jsp">My Reservations</a>
+            <a href="login.jsp">Log in</a>
     </nav>
 </header>
 
@@ -89,41 +86,40 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
             Have questions about Moffat Bay Lodge?
             Reach out to us using the information below.
         </p>
-
-        <p>Address: To be confirmed</p>
-        <p>Phone: To be confirmed</p>
-        <p>Email: To be confirmed</p>
+        
+        <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+        <p>Phone: (360) 519-5800</p>
+        <p>Email: moffatbaylodge@gmail.com</p>
+        <p>Have Questions? You can also directly contact us <a href="contact.jsp">here</a> </p>
     </section>
 
 </main>
 
 <footer>
+        <div class="contact-info">
+            <h3>Contact Information</h3>
+            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Phone: (360) 519-5800</p>
+            <p>Email: moffatbaylodge@gmail.com</p>
+        </div>
 
-    <!-- Contact Information -->
-    <div class="contact-info">
-        <h3>Contact Information</h3>
-        <p>Address: To be confirmed</p>
-        <p>Phone and email: To be confirmed</p>
-    </div>
+        <div class="quick-links">
+            <h3>Quick Links</h3>
+			<a href="index.jsp">Home</a>
+            <a href="about.jsp">About Us</a>
+            <a href="contact.jsp">Contact Us</a>
+            <a href="attractions.jsp">Attractions</a>
+        </div>
 
-    <!-- Quick Links -->
-    <div class="quick-links">
-        <h3>Quick Links</h3>
-        <a href="index.jsp">Home</a>
-        <a href="about.jsp">About Us</a>
-        <a href="attractions.html">Attractions</a>
-        <a href="contact.jsp">Contact Us</a>
-    </div>
+        <div class="social-media">
+            <h3>Social Media</h3>
+            <a href="https://x.com/moffat_bay460">Twitter/X</a>
+            <a href="https://www.instagram.com/moffat_bay460/">Instagram</a>
+            <a href="https://www.facebook.com/moffat_bay460/">Facebook</a>
+        </div>
 
-    <!-- Social Media -->
-    <div class="social-media">
-        <h3>Social Media</h3>
-        <p>Social media links coming soon.</p>
-    </div>
-
-    <p>&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
-
-</footer>
+        <p class="copyright">&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
+    </footer>
 
 </body>
 </html>

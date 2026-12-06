@@ -70,14 +70,11 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
         <h1>Moffat Bay Lodge</h1>
 
          <nav aria-label="Main navigation">
-            <a href="index.jsp">Home</a>
+             <a href="index.jsp">Home</a>
             <a href="about.jsp">About Us</a>
-            <a href="contact.jsp">Contact Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
             <a href="reservations.jsp">My Reservations</a>
-            <a href="registration.jsp">Register</a>
-            <a href="login.jsp">Login</a>
         </nav>
     </header>
 
@@ -158,6 +155,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <a href="index.jsp">Home</a>
             <a href="about.jsp">About Us</a>
             <a href="contact.jsp">Contact Us</a>
+            <a href="attractions.jsp">Attractions</a>
         </div>
 
         <div class="social-media">
