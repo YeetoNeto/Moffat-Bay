@@ -62,8 +62,7 @@ if (accountId != null) {
             <a href="about.jsp">About Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <a href="reservations.jsp">My Reservations</a>
-            <a href="login.jsp">Log in</a>
+            <a href="reservations.jsp" aria-current="page">My Reservations</a>
         </nav>
     </header>
     <main>
