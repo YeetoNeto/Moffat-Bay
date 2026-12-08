@@ -50,7 +50,7 @@ int count = 0;
             <a href="about.jsp">About Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <a href="login.jsp">Log in</a>
+            <a href="login.jsp" aria-current="page">Log in</a>
         </nav>
     </header>
 
