@@ -46,7 +46,7 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
             <% if (loggedIn != null  && loggedIn) { %>
                 <a href="reservations.jsp">My Reservations</a>
              <%   
-            } else if(loggedIn == null  && !loggedIn) { %>
+            } else if(loggedIn == null  || !loggedIn) { %>
             <a href="login.jsp">Log in</a>
             <%} %>
     </nav>
