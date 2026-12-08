@@ -159,11 +159,12 @@
         <h1>Moffat Bay Lodge</h1>
 
         <nav aria-label="Main navigation">
-            <a href="index.jsp">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.jsp">About Us</a>
-            <a href="#accommodations">Accommodations</a>
-            <a href="attractions.jsp">Attractions</a>
-            <a href="login.jsp">Log in</a>
+            <a href="index.html#accommodations">Accommodations</a>
+            <a href="attractions.html">Attractions</a>
+            <a href="registration.jsp" aria-current="page">Register</a>
+            <a href="login.jsp">Login</a>
         </nav>
     </header>
 
@@ -230,31 +231,29 @@
 
     </main>
 
-<footer>
+    <footer>
+
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
-            <p>Phone: (360) 519-5800</p>
-            <p>Email: moffatbaylodge@gmail.com</p>
+            <p>Address placeholder</p>
+            <p>Phone and email placeholder</p>
         </div>
 
         <div class="quick-links">
             <h3>Quick Links</h3>
-			<a href="index.jsp">Home</a>
+            <a href="index.html">Home</a>
             <a href="about.jsp">About Us</a>
-            <a href="contact.jsp">Contact Us</a>
-            <a href="attractions.jsp">Attractions</a>
+            <a href="attractions.html">Attractions</a>
         </div>
 
         <div class="social-media">
             <h3>Social Media</h3>
-            <a href="https://x.com/moffat_bay460">Twitter/X</a>
-            <a href="https://www.instagram.com/moffat_bay460/">Instagram</a>
-            <a href="https://www.facebook.com/moffat_bay460/">Facebook</a>
+            <p>Social media links placeholder</p>
         </div>
 
-        <p class="copyright">&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
-</footer>
+        <p>&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
+
+    </footer>
 
 </body>
 </html>

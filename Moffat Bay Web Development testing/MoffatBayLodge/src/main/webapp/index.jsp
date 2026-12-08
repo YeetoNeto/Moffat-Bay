@@ -5,9 +5,6 @@
 <%@ page import="java.sql.SQLException" %>
 
 <%
-//Login session tracking
-Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
-
     List<RoomType> rooms = null;
 
     try {
@@ -30,17 +27,13 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
     <header>
         <h1>Moffat Bay Lodge</h1>
 
-        <nav aria-label="Main navigation">
-            <a href="index.jsp" aria-current="page">Home</a>
+        <nav>
+            <a href="index.jsp">Home</a>
             <a href="about.jsp">About Us</a>
             <a href="#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <% if (loggedIn != null  && loggedIn) { %>
-                <a href="reservations.jsp">My Reservations</a>
-             <%   
-            } else if(loggedIn == null  && !loggedIn) { %>
+            <a href="reservations.jsp">My Reservations</a>
             <a href="login.jsp">Log in</a>
-            <%} %>
         </nav>
     </header>
 
