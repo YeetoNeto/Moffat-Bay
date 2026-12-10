@@ -91,6 +91,7 @@ if (accountId != null) {
 				<div class="reservation-card-content">
                 <img class="reservation-image-placeholder"src="<%= request.getContextPath() + "/" + reservation.getRoomImagePath() %>"alt="Reservation room image">
                 <div class="reservations-info">
+                <p><b>Reservation ID: <%= reservation.getReservationId()%></b></p>
                	<p><b>Check In: <%= reservation.getCheckIn()%></b></p>
                	<p><b>Check Out: <%= reservation.getCheckOut() %></b></p>
                	<p><b>Room Type: <%= reservation.getRoomType() %></b></p>

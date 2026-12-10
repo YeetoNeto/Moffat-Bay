@@ -36,6 +36,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 
     String date1 = request.getParameter("date1");
     String date2 = request.getParameter("date2");
+    
 
     String requests = request.getParameter("requests");
 	BigDecimal total = null;
@@ -113,10 +114,10 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             </select>
             <br><br>
             <label for="date">Reservation Check In Date:</label>
-            <input type="date" id="date1" name="date1">
+            <input type="date" id="date1" name="date1" required>
             <br><br>
             <label for="date">Reservation Check out Date:</label>
-            <input type="date" id="date2" name="date2">
+            <input type="date" id="date2" name="date2" required>
             <br><br>
             <label for="requests">Special Requests:</label>
             <br>
@@ -128,13 +129,13 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <input type="text" id="cardName">
             <br><br>
             <label for="cardNumber">Card Number:</label>
-            <input type="text" id="cardNumber" maxlength="19">
+            <input type="text" id="cardNumber" minlength="19" maxlength="19" required>
             <br><br>
             <label for="expiration">Expiration Date:</label>
-            <input type="text" id="expiration" maxlength="5">
+            <input type="text" id="expiration" maxlength="5" required>
             <br><br>
             <label for="cvv">CVV:</label>
-            <input type="text" id="cvv" maxlength="3">
+            <input type="text" id="cvv" maxlength="3" required>
             <br><br>
             <button type="submit" name="action" value="cancel"> Cancel Reservation</button> 
             <button type="submit" name="action" value="submit"> Submit Reservation</button>
