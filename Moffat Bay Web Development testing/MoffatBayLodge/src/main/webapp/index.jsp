@@ -104,6 +104,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
             <div class="location">
                 <h3>Our Location</h3>
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Map.jpg" %>"alt="Map of the Moffat Bay Lodge area">
+                <p><b>1624 Rosario Rd, Eastsound, WA 98245</b></p>
             </div>
 
             <div class="about">
@@ -119,7 +120,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
     <footer>
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Address: 1624 Rosario Rd, Eastsound, WA 98245</p>
             <p>Phone: (360) 519-5800</p>
             <p>Email: moffatbaylodge@gmail.com</p>
         </div>

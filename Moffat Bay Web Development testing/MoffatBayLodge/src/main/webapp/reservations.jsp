@@ -117,7 +117,7 @@ if (accountId != null) {
 <footer>
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Address: 1624 Rosario Rd, Eastsound, WA 98245</p>
             <p>Phone: (360) 519-5800</p>
             <p>Email: moffatbaylodge@gmail.com</p>
         </div>

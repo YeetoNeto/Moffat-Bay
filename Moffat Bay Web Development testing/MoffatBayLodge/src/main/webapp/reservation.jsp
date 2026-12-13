@@ -147,13 +147,14 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     <footer>
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>Address placeholder</p>
-            <p>Phone and email placeholder</p>
+            <p>Address: 1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Phone: (360) 519-5800</p>
+            <p>Email: moffatbaylodge@gmail.com</p>
         </div>
 
         <div class="quick-links">
             <h3>Quick Links</h3>
-            <a href="index.jsp">Home</a>
+			<a href="index.jsp">Home</a>
             <a href="about.jsp">About Us</a>
             <a href="contact.jsp">Contact Us</a>
             <a href="attractions.jsp">Attractions</a>
@@ -161,7 +162,9 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 
         <div class="social-media">
             <h3>Social Media</h3>
-            <p>Social media links placeholder</p>
+            <a href="https://x.com/moffat_bay460">Twitter/X</a>
+            <a href="https://www.instagram.com/moffat_bay460/">Instagram</a>
+            <a href="https://www.facebook.com/moffat_bay460/">Facebook</a>
         </div>
 
         <p>&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>

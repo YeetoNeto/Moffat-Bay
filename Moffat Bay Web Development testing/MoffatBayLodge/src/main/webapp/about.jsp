@@ -80,8 +80,9 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
 
     <!-- Location -->
     <section id="about-page-location">
-        <h2>Our Location</h2>
-        <p>Location and map information coming soon.</p>
+        <h2>Our Location</h2>       
+        <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Map.jpg" %>"alt="Map of the Moffat Bay Lodge area">
+        <p><b>1624 Rosario Rd, Eastsound, WA 98245</b></p>
     </section>
 
     <!-- Contact Information -->
@@ -92,8 +93,6 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
             Have questions about Moffat Bay Lodge?
             Reach out to us using the information below.
         </p>
-        
-        <p>1624 Rosario Rd, Eastsound, WA 98245</p>
         <p>Phone: (360) 519-5800</p>
         <p>Email: moffatbaylodge@gmail.com</p>
         <p>Have Questions? You can also directly contact us <a href="contact.jsp">here</a> </p>
@@ -104,7 +103,7 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
 <footer>
         <div class="contact-info">
             <h3>Contact Information</h3>
-            <p>1624 Rosario Rd, Eastsound, WA 98245</p>
+            <p>Address: 1624 Rosario Rd, Eastsound, WA 98245</p>
             <p>Phone: (360) 519-5800</p>
             <p>Email: moffatbaylodge@gmail.com</p>
         </div>
