@@ -5,6 +5,8 @@
 <%@ page import="com.moffatbay.model.RoomType" %>
 <%@ page import="java.math.BigDecimal" %>
 <%@ page import="java.time.LocalDate" %>
+<%@ page import="java.time.temporal.ChronoUnit"%>
+<%@ page import="java.math.BigDecimal" %>
 <jsp:useBean id="database" class="database.databaseInfo" scope="session" />
 <%
 Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
@@ -45,13 +47,20 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     
 
     String requests = request.getParameter("requests");
-	BigDecimal total = null;
-	for (RoomType room : rooms) {
-	    if (room.getRoomTypeId() == roomTypeId) {
-	        total = BigDecimal.valueOf(room.getNightlyRate());
-	        break;
-	    }
-	}
+    BigDecimal total = null;
+
+    LocalDate checkIn = LocalDate.parse(date1);
+    LocalDate checkOut = LocalDate.parse(date2);
+
+    long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
+
+    for (RoomType room : rooms) {
+        if (room.getRoomTypeId() == roomTypeId) {
+            total = BigDecimal.valueOf(room.getNightlyRate())
+                              .multiply(BigDecimal.valueOf(nights));
+            break;
+        }
+    }
 
  // "Confirmed" is status we are skipping payment section
     int reservationId = database.addReservation(accountId, firstName, lastName, roomTypeId, numGuests, "Confirmed", date1, date2, requests, total);

@@ -6,6 +6,7 @@
     request.setCharacterEncoding("UTF-8");
 
     String feedback = "";
+    Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
     boolean success = false;
 
     if ("POST".equalsIgnoreCase(request.getMethod())) {
@@ -72,12 +73,16 @@
     <h1>Moffat Bay Lodge</h1>
 
     <nav aria-label="Main navigation">
-        <a href="index.jsp">Home</a>
-            <a href="about.jsp">About Us</a>
+         <a href="index.jsp">Home</a>
+            <a href="about.jsp" aria-current="page">About Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <a href="reservations.jsp">My Reservations</a>
+            <% if (loggedIn != null  && loggedIn) { %>
+                <a href="reservations.jsp">My Reservations</a>
+             <%   
+            } else if(loggedIn == null  || !loggedIn) { %>
             <a href="login.jsp">Log in</a>
+            <%} %>
     </nav>
 </header>
 
