@@ -4,6 +4,7 @@
 <%@ page import="com.moffatbay.dao.RoomTypeDAO" %>
 <%@ page import="com.moffatbay.model.RoomType" %>
 <%@ page import="java.math.BigDecimal" %>
+<%@ page import="java.time.LocalDate" %>
 <jsp:useBean id="database" class="database.databaseInfo" scope="session" />
 <%
 Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
@@ -13,7 +14,12 @@ if (loggedIn == null || !loggedIn) {
     return;
 }
 List<RoomType> rooms = null;
-
+String todayDate = LocalDate.now().toString();
+String roomId = request.getParameter("roomId");
+if (roomId == null || roomId.isEmpty()) {
+    roomId = "1";
+}
+String selectedRoomId = request.getParameter("roomId");
 try {
     RoomTypeDAO roomDAO = new RoomTypeDAO();
     rooms = roomDAO.getAllRoomTypes();
@@ -92,21 +98,16 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <br><br>
             <br><br>
             <label for="guests">Number of Guests:</label>
-            <select id="guests" name="numGuests">
-                <option value="1">1 Guest</option>
-                <option value="2">2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4">4 Guests</option>
-                <option value="5">5 Guests</option>
-                <option value="6">6 Guests</option>
-            </select>
+			<select id="guests" name="numGuests">
+    			<option value="1">1 Guest</option>
+			</select>
 
             <br><br>
             <label for="rooms">Reservation Room</label>
             <select id="rooms" name="roomTypeId">
             <% if (rooms != null && !rooms.isEmpty()) { %>
 		        <% for (RoomType room : rooms) { %>
-                <option value="<%= room.getRoomTypeId() %>"><%= room.getRoomTypeName() + "  $" + room.getNightlyRate() %></option>
+                <option value="<%= room.getRoomTypeId() %>" data-max-guests="<%= room.getMaxGuests() %>" <%= String.valueOf(room.getRoomTypeId()).equals(roomId) ? "selected" : "" %>><%= room.getRoomTypeName() + "  $" + room.getNightlyRate() %></option>
                  <% } %>
                 <% } else { %>
 		        <option value="1" >Default Room, Other Room options unavailable</option>
@@ -114,10 +115,10 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             </select>
             <br><br>
             <label for="date">Reservation Check In Date:</label>
-            <input type="date" id="date1" name="date1" required>
+            <input type="date" id="date1" name="date1" min="<%= todayDate %>"  required>
             <br><br>
             <label for="date">Reservation Check out Date:</label>
-            <input type="date" id="date2" name="date2" required>
+            <input type="date" id="date2" name="date2" min="<%= todayDate %>"required>
             <br><br>
             <label for="requests">Special Requests:</label>
             <br>
@@ -132,7 +133,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <input type="text" id="cardNumber" minlength="19" maxlength="19" required>
             <br><br>
             <label for="expiration">Expiration Date:</label>
-            <input type="text" id="expiration" maxlength="5" required>
+            <input type="text" id="expiration" placeholder="MM/YY" maxlength="5" required> 
             <br><br>
             <label for="cvv">CVV:</label>
             <input type="text" id="cvv" maxlength="3" required>
@@ -169,6 +170,42 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 
         <p>&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
     </footer>
+<script>
+// This is to dynamically update the max guests dropdown based off selected room
+const roomDropdown = document.getElementById("rooms");
+const guestDropdown = document.getElementById("guests");
 
+function updateGuestLimit() {
+    const selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
+    const maxGuests = parseInt(selectedRoom.dataset.maxGuests);
+
+    guestDropdown.innerHTML = "";
+
+    for (let i = 1; i <= maxGuests; i++) {
+        const option = document.createElement("option");
+        option.value = i;
+        option.textContent = i + (i === 1 ? " Guest" : " Guests");
+
+        guestDropdown.appendChild(option);
+    }
+}
+
+roomDropdown.addEventListener("change", updateGuestLimit);
+
+// Set initial guest limit
+updateGuestLimit();
+</script>
+<script>
+//This is to force a / for MM/YY for card payment
+document.getElementById("expiration").addEventListener("input", function() {
+    let value = this.value.replace(/\D/g, "");
+
+    if (value.length > 2) {
+        value = value.substring(0, 2) + "/" + value.substring(2, 4);
+    }
+
+    this.value = value;
+});
+</script>
 </body>
 </html>

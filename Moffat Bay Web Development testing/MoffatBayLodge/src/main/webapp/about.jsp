@@ -81,7 +81,9 @@ String storyMessage = "Moffat Bay Lodge offers guests a peaceful "
     <!-- Location -->
     <section id="about-page-location">
         <h2>Our Location</h2>       
+        <a href="https://maps.app.goo.gl/iQV1HLu45goiPrra7" class="image-link">
         <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Map.jpg" %>"alt="Map of the Moffat Bay Lodge area">
+        </a>
         <p><b>1624 Rosario Rd, Eastsound, WA 98245</b></p>
     </section>
 

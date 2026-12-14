@@ -59,6 +59,19 @@ h2 {
     border-radius: 5px;
     margin-top: 15px;
 }
+#hero img {
+	transition: transform 0.3s ease;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 10px auto;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); 
+    border-radius: 12px; 
+    border-color: #D9C5B2;
+}
+#hero img:hover { transform: scale(1.05); }
 
 #hero a:hover {
     background-color: #7E7F83;
@@ -90,6 +103,7 @@ h2 {
 }
 
 .room img {
+	transition: transform 0.3s ease;
     width: 100%;
     height: 220px;
     object-fit: cover;
@@ -100,6 +114,7 @@ h2 {
     border-radius: 12px; 
     border-color: #34312D;
 }
+.room img:hover{ transform: scale(1.05); }
 
 .reservation{
    background-color: #34312D;
@@ -378,7 +393,8 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
 .attraction-card h3 { text-align: center; }
 .attraction-card a {color: #34312D;}
 .attraction-card p { line-height: 1.6; }
-.image-placeholder { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); border-radius: 6px; border-color: #34312D; background-color: #34312D; height: 400px; width: 100%; display: flex; justify-content: center; align-items: center; color: #F3F3F4; text-align: center; padding: 1px; box-sizing: border-box; object-fit: cover; }
+.image-placeholder { transition: transform 0.3s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); border-radius: 6px; border-color: #34312D; background-color: #34312D; height: 400px; width: 100%; display: flex; justify-content: center; align-items: center; color: #F3F3F4; text-align: center; padding: 1px; box-sizing: border-box; object-fit: cover; }
+.image-placeholder:hover { transform: scale(1.05); }
 .attraction-button { display: inline-block; margin: 8px; padding: 12px 20px; background-color: #D9C5B2; color: #14110F; text-decoration: none; border-radius: 5px; }
 .attraction-button:hover { background-color: #7E7F83; color: #F3F3F4; }
 @media (max-width: 650px) { #attractions-list { grid-template-columns: 1fr; } footer div { display: block; width: 100%; margin-bottom: 15px; } }
@@ -635,3 +651,41 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
 .reservations-card:hover .reservation-card-content::after {
     opacity: 1;
 }
+/*Hover affect for image-links to be more immersed*/
+.image-link {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.image-link img {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.image-link:hover img {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+.image-link {
+    cursor: pointer;
+}
+
+
+.room image-link img {
+	 width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.room image-link:hover img {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+.room image-link {
+    cursor: pointer;
+}
+

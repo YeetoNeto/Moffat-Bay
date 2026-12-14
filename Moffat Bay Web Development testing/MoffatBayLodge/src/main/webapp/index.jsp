@@ -48,7 +48,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
         <section id="hero">
             <h2>Welcome to Moffat Bay Lodge</h2>
 
-            <p>Hero image placeholder</p>
+            <img src="<%= request.getContextPath() + "/Images/FihTemp.png" %>"alt="Fish Image/ Logo Image">
 
             <p>
                 Experience a relaxing getaway at Moffat Bay Lodge.
@@ -64,7 +64,9 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
 		        <% for (RoomType room : rooms) { %>
 		            <div class="room">
 		                <h3><%= room.getRoomTypeName() %></h3>
+		                <a href="reservation.jsp?roomId=<%= room.getRoomTypeId() %>" class="image-link">
 		                <img src="<%= request.getContextPath() + "/" + room.getRoomImagePath() %>" alt="<%= room.getRoomTypeName() %>">
+		                </a>
 		                <p><%= room.getDescription() %></p>
 		                <p>Nightly Rate: $<%= String.format("%.2f", room.getNightlyRate()) %></p>
 		                <p>Maximum Guests: <%= room.getMaxGuests() %></p>
@@ -80,21 +82,29 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
 
             <div class="activity">
                 <h3>Hiking</h3>
+                <a href="attractions.jsp#hiking" class="image-link"> 
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Hiking.jpg" %>"alt="Hiking image">
+                </a>
             </div>
 
             <div class="activity">
                 <h3>Kayaking</h3>
+                <a href="attractions.jsp#kayaking" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Kayaking.jpg" %>"alt="Kayaking image">
+                </a>
             </div>
 
             <div class="activity">
                 <h3>Whale Watching</h3>
+                <a href="attractions.jsp#whale-watching" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Whale_Watching.jpg" %>"alt="Whale image ">
+                </a>
             </div>
             <div class="activity">
                 <h3>Scuba Diving</h3>
+                <a href="attractions.jsp#scuba-diving" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Scuba_Diving.jpg" %>"alt="Scuba Diving image with coral">
+                </a>
             </div>
         </section>
 
@@ -103,7 +113,9 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
 
             <div class="location">
                 <h3>Our Location</h3>
+                <a href="https://maps.app.goo.gl/iQV1HLu45goiPrra7" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Map.jpg" %>"alt="Map of the Moffat Bay Lodge area">
+                </a>
                 <p><b>1624 Rosario Rd, Eastsound, WA 98245</b></p>
             </div>
 
