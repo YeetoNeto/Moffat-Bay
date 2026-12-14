@@ -48,9 +48,9 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
         <section id="hero">
             <h2>Welcome to Moffat Bay Lodge</h2>
 
-            <img src="<%= request.getContextPath() + "/Images/FihTemp.png" %>"alt="Fish Image/ Logo Image">
+            <img src="<%= request.getContextPath() + "/Images/Fih.png" %>"alt="Fish Image/ Logo Image">
 
-            <p>
+            <p class = "hero-p">
                 Experience a relaxing getaway at Moffat Bay Lodge.
             </p>
 

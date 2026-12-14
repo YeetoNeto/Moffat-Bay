@@ -40,14 +40,24 @@ section {
 h2 {
     text-align: center;
 }
-
+#hero h2 { font-size: 54px; -webkit-text-stroke: .7px #14110F;}
 
 #hero {
-    background-color: #34312D;
-    color: #F3F3F4;
+   background-color: #34312D; 
+   	background-image: url("Images/wilderness.jpg");
+   	background-size: cover;
+   	background-position: center 30%;
+    color:  #F3F3F4;
+    /*#F3F3F4; #14110F;*/
     text-align: center;
     padding: 60px 20px;
     margin-bottom: 30px;
+}
+
+.hero-p {
+	font-size: 32px;
+	color:  #F3F3F4;
+	-webkit-text-stroke: .7px #14110F;
 }
 
 #hero a {
@@ -60,18 +70,18 @@ h2 {
     margin-top: 15px;
 }
 #hero img {
-	transition: transform 0.3s ease;
+	/* transition: transform 0.3s ease; */
     width: 300px;
     height: 300px;
     object-fit: cover;
     object-position: center;
     display: block;
     margin: 10px auto;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); 
+    /*box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); */
     border-radius: 12px; 
     border-color: #D9C5B2;
 }
-#hero img:hover { transform: scale(1.05); }
+/* #hero img:hover { transform: scale(1.05); } */
 
 #hero a:hover {
     background-color: #7E7F83;
