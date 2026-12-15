@@ -78,7 +78,11 @@
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
             <% if (loggedIn != null  && loggedIn) { %>
-                <a href="reservations.jsp">My Reservations</a>
+                <select onchange="window.location.href=this.value">
+   				 <option value="" selected disabled hidden>Account</option>
+    			 <option value="reservations.jsp">My Reservations</option>
+   				 <option value="logout.jsp?pageRedirect=contact">Logout</option>
+				</select>
              <%   
             } else if(loggedIn == null  || !loggedIn) { %>
             <a href="login.jsp">Log in</a>

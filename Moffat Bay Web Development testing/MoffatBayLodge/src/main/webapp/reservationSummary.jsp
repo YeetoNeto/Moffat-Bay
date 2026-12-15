@@ -36,7 +36,11 @@
             <a href="about.jsp">About Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <a href="reservations.jsp">My Reservations</a>
+            <select onchange="window.location.href=this.value">
+   				 <option value="" selected disabled hidden>Account</option>
+    			 <option value="reservations.jsp">My Reservations</option>
+   				 <option value="logout.jsp">Logout</option>
+				</select>
     </nav>
 </header>
 	

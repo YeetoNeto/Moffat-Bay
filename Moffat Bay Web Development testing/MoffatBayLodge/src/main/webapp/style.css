@@ -27,6 +27,23 @@ nav a {
     text-decoration: none;
     color: #F3F3F4;
 }
+nav select {
+	width: auto;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    color: #F3F3F4;
+    font: inherit;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    width: auto;
+}
+select option {
+    background-color: #34312D;
+    color: white;
+}
 
 main {
     padding: 20px;
@@ -115,9 +132,7 @@ h2 {
 .room img {
 	transition: transform 0.3s ease;
     width: 100%;
-    height: 220px;
-    object-fit: cover;
-    object-position: center;
+    height: 500px;
     display: block;
     margin: 10px auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); 
@@ -198,11 +213,13 @@ h2 {
 }
 
 .activity img {
-    width: 100%;
-    height: 400px;
+    width: 95%;
+    height: 500px;
+    display: flex;
+    justify-content:center;
+    align-items:center;
+    box-sizing: border-box; 
     object-fit: cover;
-    object-position: center;
-    display: block;
     margin: 10px auto;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); 
     border-radius: 12px; 
@@ -661,7 +678,7 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
 .reservations-card:hover .reservation-card-content::after {
     opacity: 1;
 }
-/*Hover affect for image-links to be more immersed*/
+/*Hover affect for image-links to be more immersed on index*/
 .image-link {
     width: 100%;
     border-radius: 12px;
@@ -681,10 +698,9 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
 
 
 .room image-link img {
-	 width: 100%;
+	width: 100%;
     height: 220px;
     object-fit: cover;
-    object-position: center;
     display: block;
     margin: 0;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
