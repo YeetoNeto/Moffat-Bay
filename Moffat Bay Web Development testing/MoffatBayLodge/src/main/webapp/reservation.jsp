@@ -90,7 +90,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <a href="about.jsp">About Us</a>
             <a href="index.jsp#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
-            <select onchange="window.location.href=this.value">
+            <select onchange="accountRedirect(this)">
    				 <option value="" selected disabled hidden>Account</option>
     			 <option value="reservations.jsp">My Reservations</option>
    				 <option value="logout.jsp">Logout</option>
@@ -219,6 +219,15 @@ document.getElementById("expiration").addEventListener("input", function() {
 
     this.value = value;
 });
+</script>
+<script>
+function accountRedirect(select) {
+    let destination = select.value;
+    select.selectedIndex = 0;
+    if (destination) {
+        window.location.href = destination;
+    }
+}
 </script>
 </body>
 </html>

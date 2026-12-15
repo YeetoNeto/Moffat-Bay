@@ -28,13 +28,17 @@ nav a {
     color: #F3F3F4;
 }
 nav select {
+	text-decoration: none;
 	width: auto;
     appearance: none;
     -webkit-appearance: none;
     background: transparent;
     border: none;
     color: #F3F3F4;
-    font: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
     padding: 0;
     margin: 0;
     cursor: pointer;
@@ -43,6 +47,8 @@ nav select {
 select option {
     background-color: #34312D;
     color: white;
+    align-items: center;
+    vertical-align: middle;
 }
 
 main {

@@ -36,7 +36,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
             <a href="#accommodations">Accommodations</a>
             <a href="attractions.jsp">Attractions</a>
             <% if (loggedIn != null  && loggedIn) { %>
-                <select onchange="window.location.href=this.value">
+                <select onchange="accountRedirect(this)">
    				 <option value="" selected disabled hidden>Account</option>
     			 <option value="reservations.jsp">My Reservations</option>
    				 <option value="logout.jsp?pageRedirect=index">Logout</option>
@@ -158,6 +158,15 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
 
         <p class="copyright">&copy; 2026 Moffat Bay Lodge. All rights reserved.</p>
     </footer>
-
+    
+<script>
+function accountRedirect(select) {
+    let destination = select.value;
+    select.selectedIndex = 0;
+    if (destination) {
+        window.location.href = destination;
+    }
+}
+</script>
 </body>
 </html>
