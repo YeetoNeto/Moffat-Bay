@@ -7,8 +7,7 @@ import java.sql.SQLException;
 
 public class DatabaseConnection {
 
-    private static final String URL =
-            "jdbc:mysql://localhost:3306/moffat_bay";
+    private static final String URL = System.getenv("MOFFAT_DB_URL");
 
     public static Connection getConnection() throws SQLException {
         String username = System.getenv("MOFFAT_DB_USER");

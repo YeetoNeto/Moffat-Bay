@@ -55,7 +55,7 @@
                         .directory(System.getProperty("moffat.env.dir"))
                         .load();
 
-                String url = "jdbc:mysql://localhost:3306/moffat_bay";
+                String url = dotenv.get("MOFFAT_DB_URL");
                 String dbUser = dotenv.get("MOFFAT_DB_USER");
                 String dbPassword = dotenv.get("MOFFAT_DB_PASSWORD");
 
