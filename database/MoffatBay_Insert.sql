@@ -34,22 +34,22 @@ INSERT INTO Room_Types
 (room_type_id, room_type_name, description, image_path,
  nightly_rate, max_guests)
 VALUES
-(1, 'Double', 'Room with two single beds', 'Images/double.jpg', 126.00, 4),
-(2, 'Queen', 'Room with a queen bed', 'Images/queen.jpg', 141.75, 4),
-(3, 'Double Queen', 'Room with two queen beds','Images/queen-double.jpg', 157.5, 6),
-(4, 'King', 'Large suite with living area','Images/king.jpg', 168, 4);
+(1, 'Double', 'Room with two single beds', 'Images/double.jpg', 126.00, 4, 30),
+(2, 'Queen', 'Room with a queen bed', 'Images/queen.jpg', 141.75, 4, 30),
+(3, 'Double Queen', 'Room with two queen beds','Images/queen-double.jpg', 157.5, 6, 20),
+(4, 'King', 'Large suite with living area','Images/king.jpg', 168, 4, 30);
 
 -- Reservations
 INSERT INTO Reservations
 (reservation_id, account_id, room_type_id,
  check_in_date, check_out_date, number_of_guests,
- reservation_status, total_price)
+ reservation_status, total_price, special_requests, first_name, last_name)
 VALUES
 (1, 1, 1, '2027-06-10', '2027-06-12',
- 2, 'Confirmed', 200.00),
+ 2, 'Confirmed', 200.00, '', 'Noah', 'McCarthy'),
 
 (2, 2, 2, '2027-07-15', '2027-07-18',
- 4, 'Confirmed', 450.00),
+ 4, 'Confirmed', 450.00, '', 'Noah', 'McCarthy'),
 
 (3, 3, 3, '2027-08-01', '2027-08-05',
- 5, 'Pending', 1000.00);
+ 5, 'Pending', 1000.00, '', 'Noah', 'McCarthy');
