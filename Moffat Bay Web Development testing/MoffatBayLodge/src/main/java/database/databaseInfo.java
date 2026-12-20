@@ -6,15 +6,19 @@ import java.util.*;
 import org.mindrot.jbcrypt.BCrypt;
 import java.io.Serializable;
 import java.math.BigDecimal;
-
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class databaseInfo {
 	
 	public Integer getLogin(String login_user, String login_pass) {
-		String url = System.getenv("MOFFAT_DB_URL");
-		String username = System.getenv("MOFFAT_DB_USER");
-		String password = System.getenv("MOFFAT_DB_PASSWORD");
 		try {
+		    Dotenv dotenv = Dotenv.configure()
+		        .directory(System.getProperty("moffat.env.dir"))
+		        .load();
+
+		    String url = dotenv.get("MOFFAT_DB_URL");
+		    String username = dotenv.get("MOFFAT_DB_USER");
+		    String password = dotenv.get("MOFFAT_DB_PASSWORD");
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			Connection conn = DriverManager.getConnection(url,username, password);
 			String sql = "SELECT account_id, password FROM users WHERE username = ?";
@@ -51,9 +55,13 @@ public class databaseInfo {
 	}
 	
 	public Integer addReservation(Integer accountId, String firstName, String lastName, Integer roomTypeId, Integer guests, String status, String date1, String date2,  String requests, BigDecimal total) {
-		String url = System.getenv("MOFFAT_DB_URL");
-		String username = System.getenv("MOFFAT_DB_USER");
-		String password = System.getenv("MOFFAT_DB_PASSWORD");
+		Dotenv dotenv = Dotenv.configure()
+		        .directory(System.getProperty("moffat.env.dir"))
+		        .load();
+
+		String url = dotenv.get("MOFFAT_DB_URL");
+		String username = dotenv.get("MOFFAT_DB_USER");
+		String password = dotenv.get("MOFFAT_DB_PASSWORD");
 		Connection conn = null;
 		java.sql.PreparedStatement ps = null;
 		ResultSet rs = null;

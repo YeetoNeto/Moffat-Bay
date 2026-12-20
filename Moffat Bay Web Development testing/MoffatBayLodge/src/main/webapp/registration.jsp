@@ -3,6 +3,20 @@
 <%@ page import="org.mindrot.jbcrypt.BCrypt" %>
 <%@ page import="io.github.cdimascio.dotenv.Dotenv" %>
 
+<%!
+	private String escapeHtml(String value) {
+		if (value == null) {
+			return "";
+		}
+		
+		return value.replace("&", "&amp;")
+					.replace("<", "&lt;")
+					.replace(">", "&gt;")
+					.replace("\"", "&quot;")
+					.replace("'", "&#39;");
+}
+%>
+
 <%
     /*
      * Name: Brady Heinz
@@ -189,16 +203,22 @@
                       action="registration.jsp" method="POST">
 
                     <label for="firstName">First Name:</label>
-                    <input type="text" id="firstName"
-                           name="firstName" maxlength="50" required>
+					<input type="text" id="firstName"
+       					   name="firstName" maxlength="50"
+       					   value="<%= escapeHtml(request.getParameter("firstName")) %>"
+      				       required>
 
-                    <label for="lastName">Last Name:</label>
-                    <input type="text" id="lastName"
-                           name="lastName" maxlength="100" required>
-
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email"
-                           name="email" maxlength="32" required>
+					<label for="lastName">Last Name:</label>
+					<input type="text" id="lastName"
+					       name="lastName" maxlength="100"
+					       value="<%= escapeHtml(request.getParameter("lastName")) %>"
+					       required>
+					
+					<label for="email">Email Address:</label>
+					<input type="email" id="email"
+					       name="email" maxlength="32"
+					       value="<%= escapeHtml(request.getParameter("email")) %>"
+					       required>
 
                     <label for="password">Password:</label>
                     <input type="password" id="password"

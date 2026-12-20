@@ -45,59 +45,59 @@
 </header>
 	
 <main>
-    <div class="reservation">
+    <div class="reservation reservation-summary">
         <h2>Reservation Summary</h2>
 
 		<label for="firstName">First Name:</label>
 		<input type="text" id="firstName"
 		       value="<%= reservation != null ? reservation.getFirstName() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="lastName">Last Name:</label>
 		<input type="text" id="lastName"
 		       value="<%= reservation != null ? reservation.getLastName() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="email">Email:</label>
 		<input type="email" id="email"
 		       value="<%= reservation != null ? reservation.getEmail() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="guests">Number of Guests:</label>
 		<input type="number" id="guests"
 		       value="<%= reservation != null ? reservation.getNumberOfGuests() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="rooms">Reservation Room:</label>
 		<input type="text" id="rooms"
 		       value="<%= reservation != null ? reservation.getRoomType() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="checkIn">Check-in Date:</label>
 		<input type="text" id="checkIn"
 		       value="<%= reservation != null && reservation.getCheckIn() != null ? reservation.getCheckIn() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="checkOut">Check-out Date:</label>
 		<input type="text" id="checkOut"
 		       value="<%= reservation != null && reservation.getCheckOut() != null ? reservation.getCheckOut() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>
 		
 		<label for="requests">Special Requests:</label>
-		<textarea id="requests" rows="3" cols="35" readonly><%= reservation != null && reservation.getSpecialRequests() != null ? reservation.getSpecialRequests() : "" %></textarea>
+		<textarea id="requests" rows="3" cols="35" readonly tabindex="-1"><%= reservation != null && reservation.getSpecialRequests() != null ? reservation.getSpecialRequests() : "" %></textarea>
 		<br><br>
 		
 		<label for="cost">Reservation Cost:</label>
 		<input type="text" id="cost"
 		       value="<%= reservation != null && reservation.getTotalPrice() != null ? reservation.getTotalPrice() : "" %>"
-		       readonly>
+		       readonly tabindex="-1">
 		<br><br>        
     </div>
 </main>

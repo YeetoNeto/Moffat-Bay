@@ -31,7 +31,7 @@ VALUES
 
 -- Room Types
 INSERT INTO Room_Types
-(room_type_id, room_type_name, description,
+(room_type_id, room_type_name, description, image_path,
  nightly_rate, max_guests)
 VALUES
 (1, 'Double', 'Room with two single beds', 'Images/double.jpg', 126.00, 4),

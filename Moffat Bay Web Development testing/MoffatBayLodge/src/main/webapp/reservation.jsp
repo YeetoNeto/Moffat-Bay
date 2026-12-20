@@ -117,15 +117,19 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 
             <br><br>
             <label for="rooms">Reservation Room</label>
-            <select id="rooms" name="roomTypeId">
-            <% if (rooms != null && !rooms.isEmpty()) { %>
-		        <% for (RoomType room : rooms) { %>
-                <option value="<%= room.getRoomTypeId() %>" data-max-guests="<%= room.getMaxGuests() %>" <%= String.valueOf(room.getRoomTypeId()).equals(roomId) ? "selected" : "" %>><%= room.getRoomTypeName() + "  $" + room.getNightlyRate() %></option>
-                 <% } %>
-                <% } else { %>
-		        <option value="1" >Default Room, Other Room options unavailable</option>
-		    <% } %>
-            </select>
+			<select id="rooms" name="roomTypeId">
+   	 			<% if (rooms != null && !rooms.isEmpty()) { %>
+        				<% for (RoomType room : rooms) { %>
+            				<option value="<%= room.getRoomTypeId() %>"
+                				data-max-guests="<%= room.getMaxGuests() %>"
+                				<%= String.valueOf(room.getRoomTypeId()).equals(roomId) ? "selected" : "" %>>
+                				<%= room.getRoomTypeName() + " $" + String.format(java.util.Locale.US, "%.2f", room.getNightlyRate()) %>
+            				</option>
+        				<% } %>
+    				<% } else { %>
+        				<option value="1">Default Room, Other Room options unavailable</option>
+    				<% } %>
+			</select>
             <br><br>
             <label for="date">Reservation Check In Date:</label>
             <input type="date" id="date1" name="date1" min="<%= todayDate %>"  required>

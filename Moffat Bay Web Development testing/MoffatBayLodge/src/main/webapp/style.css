@@ -3,6 +3,10 @@ html, body {
     margin: 0;
 }
 
+html {
+	scroll-padding-top: 130px;
+}
+
 body {
     font-family: Arial, sans-serif;
     margin: 0;
@@ -20,6 +24,9 @@ header {
     justify-content: space-between;
     align-items: center;
     color : #D9C5B2;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 nav a {
@@ -518,7 +525,7 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
 #login-message.error { color: #8a1616; }
 #login-message.success { color: #215d31; }
 .login-footer { margin-top: 20px; }
-.login-note { color:#7E7F83; font-size: 13px; }
+.login-note { color:#FF6B6B; font-size: 13px; }
 @media (max-width: 600px) {
     #login-section { padding: 20px; }
     header { flex-wrap: wrap; gap: 12px; }
@@ -721,3 +728,22 @@ nav a[aria-current="page"] { text-decoration: underline; font-weight: bold; }
     cursor: pointer;
 }
 
+main p:not(.hero-p),
+main li {
+	font-size: 1.125rem;
+	line-height: 1.6;
+}
+
+.about p {
+	max-width: 900px;
+	margin: 15px auto;
+}
+
+.reservation-summary input[readonly],
+.reservation-summary textarea[readonly] {
+    pointer-events: none;
+    cursor: default;
+    caret-color: transparent;
+}
+}
+}
