@@ -26,6 +26,7 @@
 
     String message = "";
     boolean success = false;
+    int registeredAccountId = -1;
 
     if ("POST".equals(request.getMethod())) {
 
@@ -140,6 +141,7 @@
 
                             conn.commit();
 
+                            registeredAccountId = accountId;
                             success = true;
                             message = "Your account has been created successfully!";
                         }
@@ -152,9 +154,20 @@
 
             } catch (Exception ex) {
                 application.log("Registration error", ex);
+                success = false;
                 message = "Registration could not be completed.";
             }
         }
+    }
+
+    // Automatically log in after the registration transaction succeeds.
+    if (success && registeredAccountId > 0) {
+        request.changeSessionId();
+        session.setAttribute("accountId", registeredAccountId);
+        session.setAttribute("loggedIn", true);
+        session.setMaxInactiveInterval(30 * 60);
+        response.sendRedirect("reservations.jsp");
+        return;
     }
 %>
 
