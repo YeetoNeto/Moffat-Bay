@@ -72,7 +72,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Moffat Bay Lodge- Home</title>
+    <title>Moffat Bay Lodge- Reservation</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -87,6 +87,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <a href="attractions.jsp">Attractions</a>
             <select onchange="accountRedirect(this)">
    				 <option value="" selected disabled hidden>Account</option>
+   				 <option value="myAccount.jsp">My Account</option>
     			 <option value="reservations.jsp">My Reservations</option>
    				 <option value="logout.jsp">Logout</option>
 				</select>

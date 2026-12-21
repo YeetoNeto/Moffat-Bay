@@ -976,3 +976,219 @@ button:hover{
 .reservation-actions button[value="submit"]:hover {
     background-color: #2b5033 !important;
 }
+    
+   /* ACCOUNT INFORMATION PAGE*/
+.account-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 40px auto;
+    background: #34312D;
+    color: #F3F3F4;
+}
+
+.account-container > h1 {
+    color: #F3F3F4;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.account-container > p {
+    color: #F3F3F4;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.account-form-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    align-items: start;
+    padding: 35px;
+}
+
+.account-form-container form {
+    width: 100%;
+    margin: 0;
+}
+
+.account-section {
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #D9C5B2;
+    border-radius: 8px;
+}
+
+.account-section h2 {
+    color: #14110F;
+    text-align: center;
+    margin: 0 0 25px;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+    text-align: left;
+}
+
+.account-field label {
+    color: #14110F;
+    font-weight: 600;
+}
+
+.account-field input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #7E7F83;
+    border-radius: 6px;
+    background-color: white;
+    color: #14110F;
+    font-size: 1rem;
+}
+
+.account-field input:focus {
+    outline: 2px solid #34312D;
+    border-color: #34312D;
+}
+
+.account-message {
+    margin: 15px 0;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.account-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.account-buttons button {
+    width: auto;
+    min-width: 140px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.account-buttons .save-button {
+    background-color: #D9C5B2 !important;
+    color: #14110F !important;
+}
+
+.account-buttons .save-button:hover {
+    background-color: #7E7F83 !important;
+    color: #F3F3F4 !important;
+}
+
+.account-buttons .cancel-button {
+    background-color: #7E7F83 !important;
+    color: #F3F3F4 !important;
+}
+
+.account-buttons .cancel-button:hover {
+    background-color: #D9C5B2 !important;
+}
+
+/* Account credentials section */
+.account-section:last-of-type .account-grid {
+    grid-template-columns: minmax(0, 312px);
+    justify-content: center;
+}
+.password-section {
+    margin-top: 30px;
+}
+
+.password-section .account-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+}
+
+.password-section .account-buttons {
+    margin-top: 25px;
+}
+.password-buttons button {
+    width: auto;
+    min-width: 140px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.password-buttons .save-button {
+    background-color: #34312D !important;
+    color: #F3F3F4  !important;
+}
+
+.password-buttons .save-button:hover {
+    background-color: #7E7F83 !important;
+    color: #F3F3F4 !important;
+}
+
+.password-buttons .cancel-button {
+    background-color: #7E7F83 !important;
+    color: #F3F3F4 !important;
+}
+
+.password-buttons .cancel-button:hover {
+   background-color: #34312D !important;
+}
+.account-form-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.password-section {
+    margin-top: 0;
+}
+/* Responsive layout */
+@media (max-width: 650px) {
+    .account-container {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    .account-form-container {
+        padding: 20px;
+    }
+
+    .account-section {
+        padding: 18px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-section:last-of-type .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-buttons {
+        flex-direction: column;
+    }
+
+    .account-buttons button {
+        width: 100%;
+    }
+}

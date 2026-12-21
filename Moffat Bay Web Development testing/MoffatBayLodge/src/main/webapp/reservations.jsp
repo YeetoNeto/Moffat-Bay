@@ -49,7 +49,7 @@ if (accountId != null) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Moffat Bay Lodge- Home</title>
+    <title>Moffat Bay Lodge- Reservations</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -63,6 +63,7 @@ if (accountId != null) {
             <a href="attractions.jsp">Attractions</a>
             <select onchange="accountRedirect(this)">
    				 <option value="" selected disabled hidden>Account</option>
+   				 <option value="myAccount.jsp">My Account</option>
     			 <option value="reservations.jsp">My Reservations</option>
    				 <option value="logout.jsp">Logout</option>
 				</select>

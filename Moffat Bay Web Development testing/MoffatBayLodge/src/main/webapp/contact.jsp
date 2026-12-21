@@ -80,6 +80,7 @@
             <% if (loggedIn != null  && loggedIn) { %>
                 <select onchange="accountRedirect(this)">
    				 <option value="" selected disabled hidden>Account</option>
+   				 <option value="myAccount.jsp">My Account</option>
     			 <option value="reservations.jsp">My Reservations</option>
    				 <option value="logout.jsp?pageRedirect=contact">Logout</option>
 				</select>

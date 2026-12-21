@@ -110,6 +110,59 @@ public class databaseInfo {
 		}
 		
 	}
-        
+       
+	public boolean changePassword(Integer accountId, String currentPassword, String newPassword) {
+
+	    Dotenv dotenv = Dotenv.configure()
+	            .directory(System.getProperty("moffat.env.dir"))
+	            .load();
+
+	    String url = dotenv.get("MOFFAT_DB_URL");
+	    String username = dotenv.get("MOFFAT_DB_USER");
+	    String password = dotenv.get("MOFFAT_DB_PASSWORD");
+
+	    String sql = "SELECT password FROM users WHERE account_id = ?";
+
+	    try {
+	        Class.forName("com.mysql.cj.jdbc.Driver");
+
+	        try (Connection conn = DriverManager.getConnection(url, username, password);
+	             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+	            ps.setInt(1, accountId);
+
+	            try (ResultSet rs = ps.executeQuery()) {
+
+	                if (!rs.next()) {
+	                    return false;
+	                }
+
+	                String storedHash = rs.getString("password");
+
+	                // Verify the current password
+	                if (!BCrypt.checkpw(currentPassword, storedHash)) {
+	                    return false;
+	                }
+
+	                // Hash the new password
+	                String newHash = BCrypt.hashpw(newPassword, BCrypt.gensalt(12));
+
+	                String updateSql = "UPDATE users SET password = ? WHERE account_id = ?";
+
+	                try (PreparedStatement updatePs = conn.prepareStatement(updateSql)) {
+
+	                    updatePs.setString(1, newHash);
+	                    updatePs.setInt(2, accountId);
+
+	                    return updatePs.executeUpdate() == 1;
+	                }
+	            }
+	        }
+
+	    } catch (ClassNotFoundException | SQLException e) {
+	        e.printStackTrace();
+	        return false;
+	    }
+	}
 }
 
