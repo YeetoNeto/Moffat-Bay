@@ -164,24 +164,6 @@ h2 {
     margin: 30px auto;
 }
 
-.reservation h2{
-    color: #F3F3F4;
-}
-
-.reservation textarea::placeholder{
-    color:#7E7F83;
-}
-
-.reservation button {
-    background-color: #7E7F83;
-    color: #F3F3F4;
-}
-
-.reservation button:hover{
-    background-color: #D9C5B2; 
-    color: #14110F;
-}
-
 .reservation-box select {
     width: 100%;
     padding: 10px;
@@ -745,5 +727,216 @@ main li {
     cursor: default;
     caret-color: transparent;
 }
+
+.cancelled-overlay {
+    position: absolute;
+    top:50%;
+    left: 5%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    color: #D9C5B2;
+    border: 4px solid #34312D;
+    border-radius: 12px;
+    font-size: 2rem;
+    font-weight: bold;
+    background: #34312D;
 }
+
+button{
+    background-color: #D9C5B2 !important;
+    color: #14110F !important;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #7E7F83 !important;
+    color: #F3F3F4 !important;
+}
+
+/* Main two-column layout */
+.reservation-layout {
+   	display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+/* Main reservation card */
+.reservation {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    background-color: #34312D;
+    color: #D9C5B2;
+
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Room image banner */
+.reservation-banner {
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+}
+
+.reservation-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Form content */
+.reservation-content {
+    padding: 30px 40px;
+}
+
+.reservation-content h2 {
+    color: #F3F3F4;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+/* Individual form sections */
+.reservation-section {
+    background-color: #D9C5B2;
+    color: #14110F;
+
+    padding: 25px 30px;
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+}
+
+.reservation-section h3 {
+    color: #14110F;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #14110F;
+}
+
+/* Labels */
+.reservation-section label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+}
+
+/* Inputs, dropdowns, and text areas */
+.reservation-section input,
+.reservation-section select,
+.reservation-section textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 12px;
+    margin-bottom: 15px;
+
+    border: 1px solid #D9C5B2;
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+.reservation-section textarea {
+    resize: vertical;
+}
+
+.reservation-section input:focus,
+.reservation-section select:focus,
+.reservation-section textarea:focus {
+    outline: none;
+    border-color: #7E7F83;
+    box-shadow: 0 0 4px rgba(126,127,131,0.3);
+}
+
+/* Room summary panel */
+.room-summary {
+    background-color: #D9C5B2;
+    padding: 25px;
+    border-radius: 10px;
+    height: fit-content;
+
+    position: sticky;
+    top: 100px;
+    align-self: start;
+}
+
+.room-summary h2,
+.room-summary h3 {
+    color: #34312D;
+}
+
+.room-summary h2:first-child {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #7E7F83;
+}
+
+.room-summary p {
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.room-summary hr {
+    border: 0;
+    border-top: 1px solid #7E7F83;
+    margin: 22px 0;
+}
+
+#summaryTotal {
+    font-size: 30px;
+    margin-bottom: 5px;
+    background-color: #34312D;
+    color: #D9C5B2;
+}
+
+/* Submit button */
+.reservation-content button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+
+    background-color: #7E7F83;
+    color: #F3F3F4;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reservation-content button:hover {
+    background-color: #D9C5B2;
+    color: #14110F;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    .reservation-layout {
+        grid-template-columns: 1fr;
+        width: 95%;
+    }
+
+    .room-summary {
+        position: static;
+    }
+
+    .reservation-content {
+        padding: 20px;
+    }
+
+    .reservation-banner {
+        height: 220px;
+    }
 }

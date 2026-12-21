@@ -68,7 +68,7 @@ public class databaseInfo {
 		try {
 			Class.forName("com.mysql.cj.jdbc.Driver");
 			conn = DriverManager.getConnection(url,username, password);
-			String sql = "INSERT INTO reservations " + "(account_id, room_type_id, check_in_date, check_out_date, " + "number_of_guests, reservation_status, total_price, special_requests) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+			String sql = "INSERT INTO reservations " + "(account_id, room_type_id, check_in_date, check_out_date, number_of_guests, reservation_status, total_price, special_requests, first_name, last_name) " + "VALUES (? , ?,?, ?, ?, ?, ?, ?, ?, ?)";
 			ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
 			ps.setInt(1, accountId);
 			ps.setInt(2, roomTypeId);
@@ -78,6 +78,8 @@ public class databaseInfo {
 			ps.setString(6, status);
 			ps.setBigDecimal(7, total);
 			ps.setString(8, requests);
+			ps.setString(9, firstName);
+			ps.setString(10, lastName);
 
 			ps.executeUpdate();
 			

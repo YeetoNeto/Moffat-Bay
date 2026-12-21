@@ -31,10 +31,6 @@ try {
 
 if ("POST".equalsIgnoreCase(request.getMethod())) {
 	String action = request.getParameter("action");
-	if ("cancel".equals(action)) {
-        response.sendRedirect("index.jsp");
-        return;
-    }
 	Integer accountId = (Integer) session.getAttribute("accountId");
 	String firstName = request.getParameter("firstName");
     String lastName = request.getParameter("lastName");
@@ -63,7 +59,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     }
 
  // "Confirmed" is status we are skipping payment section
-    int reservationId = database.addReservation(accountId, firstName, lastName, roomTypeId, numGuests, "Confirmed", date1, date2, requests, total);
+    int reservationId = database.addReservation(accountId, firstName, lastName, roomTypeId, numGuests, "Pending", date1, date2, requests, total);
 
     if (reservationId > 0) {
         response.sendRedirect(
@@ -99,65 +95,77 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
     </header>
 
     <main>
+    <div class="reservation-layout">
         <div class="reservation">
+        	<div class="reservation-banner">
+    		<img id="roomBanner" src="images/room1.jpg" alt="Selected room">
+			</div>
+			 <div class="reservation-content">
             <h2>Reservation Information</h2>
             <form method="POST">
             
+            <div class="reservation-section">
+            <h3>Guest Information</h3>
             <label for="firstName">First Name: </label>
-            <input type="text" id="firstName" name="firstName">
-            <br><br>
+            <input type="text" id="firstName" name="firstName" required>
             <label for="lastName">Last Name: </label>
-            <input type="text" id="lastName" name="lastName">
-            <br><br>
-            <br><br>
+            <input type="text" id="lastName" name="lastName" required>
+            </div>
+            
+            <div class="reservation-section">
+            <h3>Room Information</h3>
             <label for="guests">Number of Guests:</label>
 			<select id="guests" name="numGuests">
     			<option value="1">1 Guest</option>
 			</select>
-
-            <br><br>
             <label for="rooms">Reservation Room</label>
 			<select id="rooms" name="roomTypeId">
    	 			<% if (rooms != null && !rooms.isEmpty()) { %>
         				<% for (RoomType room : rooms) { %>
             				<option value="<%= room.getRoomTypeId() %>"
-                				data-max-guests="<%= room.getMaxGuests() %>"
-                				<%= String.valueOf(room.getRoomTypeId()).equals(roomId) ? "selected" : "" %>>
-                				<%= room.getRoomTypeName() + " $" + String.format(java.util.Locale.US, "%.2f", room.getNightlyRate()) %>
-            				</option>
+            						data-room-name="<%= room.getRoomTypeName() %>"
+            						data-rate="<%= room.getNightlyRate() %>"
+        							data-max-guests="<%= room.getMaxGuests() %>"
+        							data-image="<%= room.getRoomImagePath() %>"
+        							<%= String.valueOf(room.getRoomTypeId()).equals(roomId) ? "selected" : "" %>>
+    								<%= room.getRoomTypeName() %>
+							</option>
         				<% } %>
     				<% } else { %>
         				<option value="1">Default Room, Other Room options unavailable</option>
     				<% } %>
 			</select>
-            <br><br>
             <label for="date">Reservation Check In Date:</label>
             <input type="date" id="date1" name="date1" min="<%= todayDate %>"  required>
-            <br><br>
             <label for="date">Reservation Check out Date:</label>
             <input type="date" id="date2" name="date2" min="<%= todayDate %>"required>
-            <br><br>
             <label for="requests">Special Requests:</label>
-            <br>
             <textarea id="requests" name="requests" placeholder="Any special requests?" rows="4" cols="40" maxlength="500"></textarea>
-            <br><br>
-            <h2>Payment Information</h2>
-
-            <label for="cardName">Name on Card:</label>
-            <input type="text" id="cardName">
-            <br><br>
-            <label for="cardNumber">Card Number:</label>
-            <input type="text" id="cardNumber" minlength="19" maxlength="19" required>
-            <br><br>
-            <label for="expiration">Expiration Date:</label>
-            <input type="text" id="expiration" placeholder="MM/YY" maxlength="5" required> 
-            <br><br>
-            <label for="cvv">CVV:</label>
-            <input type="text" id="cvv" maxlength="3" required>
-            <br><br>
-            <button type="submit" name="action" value="cancel"> Cancel Reservation</button> 
+            </div>
             <button type="submit" name="action" value="submit"> Submit Reservation</button>
             </form>
+            </div>
+           </div>
+           <div class="room-summary">
+            <h2>Room Information</h2>
+
+            <h3 id="summaryRoomName">Select a Room</h3>
+
+            <p id="summaryRoomRate">Nightly Rate: --</p>
+
+            <hr>
+
+            <h3>Stay Information</h3>
+
+            <p>Check-in: <span id="summaryCheckIn">--</span></p>
+            <p>Check-out: <span id="summaryCheckOut">--</span></p>
+            <p>Nights: <span id="summaryNights">0</span></p>
+
+            <hr>
+
+            <h3>Estimated Total</h3>
+            <h2 id="summaryTotal">$0.00</h2>
+        </div>
         </div>
         <br>
     </main>
@@ -233,5 +241,94 @@ function accountRedirect(select) {
     }
 }
 </script>
+<script>
+/* For room image */
+const roomBanner = document.getElementById("roomBanner");
+
+function updateRoomBanner() {
+    const selectedOption =
+        roomDropdown.options[roomDropdown.selectedIndex];
+
+    const imagePath = selectedOption.dataset.image;
+
+    if (imagePath) {
+        roomBanner.src = imagePath;
+    }
+}
+
+roomDropdown.addEventListener("change", updateRoomBanner);
+
+// Set the initial image
+updateRoomBanner();
+</script>
+<script>
+const summaryRoomName = document.getElementById("summaryRoomName");
+const summaryRoomRate = document.getElementById("summaryRoomRate");
+const summaryCheckIn = document.getElementById("summaryCheckIn");
+const summaryCheckOut = document.getElementById("summaryCheckOut");
+const summaryNights = document.getElementById("summaryNights");
+const summaryTotal = document.getElementById("summaryTotal");
+
+const checkInInput = document.getElementById("date1");
+const checkOutInput = document.getElementById("date2");
+
+function updateRoomSummary() {
+
+    // Get selected room
+    const selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
+
+    const roomName = selectedRoom.dataset.roomName;
+    const nightlyRate = parseFloat(selectedRoom.dataset.rate);
+
+    // Get selected dates
+    const checkIn = checkInInput.value;
+    const checkOut = checkOutInput.value;
+
+    // Update room information
+    summaryRoomName.textContent = roomName || "Select a Room";
+
+    summaryRoomRate.textContent = Number.isFinite(nightlyRate)
+        ? "Nightly Rate: $" + nightlyRate.toFixed(2)
+        : "Nightly Rate: --";
+
+    // Update dates
+    summaryCheckIn.textContent = checkIn || "--";
+    summaryCheckOut.textContent = checkOut || "--";
+
+    // Calculate nights
+    let nights = 0;
+
+    if (checkIn && checkOut) {
+        const start = new Date(checkIn + "T00:00:00");
+        const end = new Date(checkOut + "T00:00:00");
+
+        const difference = Math.round(
+            (end - start) / 86400000
+        );
+
+        if (difference > 0) {
+            nights = difference;
+        }
+    }
+
+    summaryNights.textContent = nights;
+
+    // Calculate total
+    const total = Number.isFinite(nightlyRate)
+        ? nightlyRate * nights
+        : 0;
+
+    summaryTotal.textContent = "$" + total.toFixed(2);
+}
+
+// Update whenever room or dates change
+roomDropdown.addEventListener("change", updateRoomSummary);
+checkInInput.addEventListener("change", updateRoomSummary);
+checkOutInput.addEventListener("change", updateRoomSummary);
+
+// Initial update when page loads
+updateRoomSummary();
+</script>
+
 </body>
 </html>

@@ -25,8 +25,8 @@ public class ReservationDAO {
 
         String sql = """
             SELECT r.reservation_id,
-                   a.first_name,
-                   a.last_name,
+                   r.first_name,
+                   r.last_name,
                    a.email,
                    rt.room_type_name,
                    r.number_of_guests,
@@ -114,8 +114,8 @@ public class ReservationDAO {
 
         String sql = """
             SELECT r.reservation_id,
-                   a.first_name,
-                   a.last_name,
+                   r.first_name,
+                   r.last_name,
                    a.email,
                    rt.room_type_name,
                    rt.image_path,
@@ -210,8 +210,8 @@ public class ReservationDAO {
 
         String sql = """
             SELECT r.reservation_id,
-                   a.first_name,
-                   a.last_name,
+                   r.first_name,
+                   r.last_name,
                    a.email,
                    rt.room_type_name,
                    rt.image_path,

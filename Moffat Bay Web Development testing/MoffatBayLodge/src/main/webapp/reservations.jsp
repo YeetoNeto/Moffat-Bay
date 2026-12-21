@@ -53,7 +53,6 @@ if (accountId != null) {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header>
         <h1>Moffat Bay Lodge</h1>
 
@@ -93,7 +92,10 @@ if (accountId != null) {
     			<h2>Reserved for <%= reservation.getFirstName() %> <%= reservation.getLastName() %></h2>
 				</div>
 				<div class="reservation-card-content">
-                <img class="reservation-image-placeholder"src="<%= request.getContextPath() + "/" + reservation.getRoomImagePath() %>"alt="Reservation room image">
+                <img class="reservation-image-placeholder"src="<%= request.getContextPath() + "/" + reservation.getRoomImagePath() %>"alt="Reservation room image">    
+                <% if ("Cancelled".equalsIgnoreCase(reservation.getReservationStatus())) { %>
+        		<div class="cancelled-overlay">CANCELLED</div>
+   				 <% } %>            
                 <div class="reservations-info">
                 <p><b>Reservation ID: <%= reservation.getReservationId()%></b></p>
                	<p><b>Check In: <%= reservation.getCheckIn()%></b></p>
