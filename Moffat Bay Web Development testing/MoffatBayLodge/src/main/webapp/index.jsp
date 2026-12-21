@@ -89,6 +89,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
                 <a href="attractions.jsp#hiking" class="image-link"> 
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Hiking.jpg" %>"alt="Hiking image">
                 </a>
+                <p>Explore scenic trails through lush forests and enjoy beautiful views of Orcas Island.</p>
             </div>
 
             <div class="activity">
@@ -96,6 +97,7 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
                 <a href="attractions.jsp#kayaking" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Kayaking.jpg" %>"alt="Kayaking image">
                 </a>
+                <p>Paddle along scenic coastlines and enjoy the peaceful waters of the San Juan Islands.</p>
             </div>
 
             <div class="activity">
@@ -103,12 +105,14 @@ Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
                 <a href="attractions.jsp#whale-watching" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Whale_Watching.jpg" %>"alt="Whale image ">
                 </a>
+                <p>Experience the excitement of spotting whales and other marine wildlife in their natural habitat.</p>
             </div>
             <div class="activity">
                 <h3>Scuba Diving</h3>
                 <a href="attractions.jsp#scuba-diving" class="image-link">
                 <img class="image-placeholder" src="<%= request.getContextPath() + "/Images/Scuba_Diving.jpg" %>"alt="Scuba Diving image with coral">
                 </a>
+                <p>Discover underwater landscapes and diverse marine life in the waters of the Pacific Northwest.</p>
             </div>
         </section>
 
