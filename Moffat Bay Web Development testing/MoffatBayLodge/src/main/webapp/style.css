@@ -940,3 +940,39 @@ button:hover{
         height: 220px;
     }
 }
+
+.reservation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.reservation-actions button {
+    width: auto;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white !important;
+    cursor: pointer;
+}
+
+.reservation-actions button[value="cancel"] {
+    background-color: #a83232 !important;
+}
+
+.reservation-actions button[value="cancel"]:hover {
+    background-color: #852727 !important;
+}
+
+.reservation-actions button[value="confirm"],
+.reservation-actions button[value="submit"] {
+    background-color: #386641 !important;
+}
+
+.reservation-actions button[value="confirm"]:hover,
+.reservation-actions button[value="submit"]:hover {
+    background-color: #2b5033 !important;
+}

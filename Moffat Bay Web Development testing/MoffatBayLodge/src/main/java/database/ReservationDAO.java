@@ -298,5 +298,51 @@ public class ReservationDAO {
 
         return reservations;
     }
-    
+    public boolean updateReservationStatus(int reservationId, int accountId, String status)
+            throws SQLException {
+
+        if (!"Confirmed".equals(status) && !"Cancelled".equals(status)) {
+            return false;
+        }
+
+        String url = "jdbc:mysql://localhost:3306/moffat_bay";
+        String username = System.getenv("MOFFAT_DB_USER");
+        String password = System.getenv("MOFFAT_DB_PASSWORD");
+
+        String sql = """
+                UPDATE Reservations
+                SET reservation_status = ?
+                WHERE reservation_id = ?
+                AND account_id = ?
+                AND (reservation_status = 'Pending'
+                OR (reservation_status = 'Confirmed' AND ? = 'Cancelled'))
+                """;
+
+        try (Connection connection =
+                     DriverManager.getConnection(url, username, password);
+             PreparedStatement statement =
+                     connection.prepareStatement(sql)) {
+
+            statement.setString(1, status);
+            statement.setInt(2, reservationId);
+            statement.setInt(3, accountId);
+            statement.setString(4, status);
+
+            return statement.executeUpdate() > 0;
+        }
+    }
+
+    public Reservation getOwnedReservation(int reservationId, int accountId)
+            throws SQLException {
+
+        List<Reservation> reservations = getReservationsByAccountId(accountId);
+
+        for (Reservation reservation : reservations) {
+            if (reservation.getReservationId() == reservationId) {
+                return reservation;
+            }
+        }
+
+        return null;
+    }
 }

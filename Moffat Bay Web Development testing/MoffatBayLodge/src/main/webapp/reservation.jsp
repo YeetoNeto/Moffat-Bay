@@ -141,7 +141,7 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <label for="requests">Special Requests:</label>
             <textarea id="requests" name="requests" placeholder="Any special requests?" rows="4" cols="40" maxlength="500"></textarea>
             </div>
-            <button type="submit" name="action" value="submit"> Submit Reservation</button>
+            <button type="submit" name="action" value="submit">Submit Reservation</button>
             </form>
             </div>
            </div>

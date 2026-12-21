@@ -4,19 +4,77 @@
 <%@ page import="com.moffatbay.model.Reservation" %>
 
 <%
-	ReservationDAO reservationDAO = new ReservationDAO();
-	Reservation reservation = null;
-	
-	try {
-		String reservationIdParam = request.getParameter("reservationId");
+    Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
+    Integer accountId = (Integer) session.getAttribute("accountId");
 
-		if (reservationIdParam != null) {
-		    int reservationId = Integer.parseInt(reservationIdParam);
-		    reservation = reservationDAO.getReservationById(reservationId);
-		}
-	} catch (Exception e) {
-		e.printStackTrace();
-	}
+    if (!Boolean.TRUE.equals(loggedIn) || accountId == null) {
+        response.sendRedirect("login.jsp");
+        return;
+    }
+
+    ReservationDAO reservationDAO = new ReservationDAO();
+    Reservation reservation = null;
+
+    String csrfToken = (String) session.getAttribute("reservationToken");
+
+    if (csrfToken == null) {
+        csrfToken = java.util.UUID.randomUUID().toString();
+        session.setAttribute("reservationToken", csrfToken);
+    }
+
+    try {
+        int reservationId =
+            Integer.parseInt(request.getParameter("reservationId"));
+
+        reservation = reservationDAO.getOwnedReservation(
+            reservationId, accountId);
+
+        if (reservation == null) {
+            response.sendError(404);
+            return;
+        }
+
+        if ("POST".equalsIgnoreCase(request.getMethod())) {
+
+            if (!csrfToken.equals(request.getParameter("csrfToken"))) {
+                response.sendError(403);
+                return;
+            }
+
+            String action = request.getParameter("action");
+            String status;
+            String destination;
+
+            if ("confirm".equals(action)) {
+                status = "Confirmed";
+                destination = "reservations.jsp";
+            } else if ("cancel".equals(action)) {
+                status = "Cancelled";
+                destination = "index.jsp";
+            } else {
+                response.sendError(400);
+                return;
+            }
+
+            if (reservationDAO.updateReservationStatus(
+                    reservationId, accountId, status)) {
+
+                response.sendRedirect(destination);
+                return;
+            }
+
+            response.sendError(409, "Reservation status cannot be changed.");
+            return;
+        }
+
+    } catch (NumberFormatException e) {
+        response.sendError(400);
+        return;
+    } catch (Exception e) {
+        application.log("Reservation processing failed", e);
+        response.sendError(500);
+        return;
+    }
 %>
 	
 <!DOCTYPE html>
@@ -98,9 +156,39 @@
 		<input type="text" id="cost"
 		       value="<%= reservation != null && reservation.getTotalPrice() != null ? reservation.getTotalPrice() : "" %>"
 		       readonly tabindex="-1">
-		<br><br>        
-    </div>
-</main>
+		<br><br>
+
+<% if ("Pending".equals(reservation.getReservationStatus()) ||
+       "Confirmed".equals(reservation.getReservationStatus())) { %>
+
+    <form method="POST" action="reservationSummary.jsp">
+
+        <input type="hidden" name="reservationId"
+               value="<%= reservation.getReservationId() %>">
+
+        <input type="hidden" name="csrfToken"
+               value="<%= csrfToken %>">
+
+        <div class="reservation-actions">
+    		<button type="submit" name="action" value="cancel"
+            class="cancel-btn">
+        Cancel Reservation
+    </button>
+
+    <% if ("Pending".equals(reservation.getReservationStatus())) { %>
+    <button type="submit" name="action" value="confirm"
+            class="confirm-btn">
+        Confirm Reservation
+    </button>
+<% } %>
+</div>
+
+    </form>
+
+<% } %>
+
+</div>
+</main>        
 	
 <footer>
         <div class="contact-info">
