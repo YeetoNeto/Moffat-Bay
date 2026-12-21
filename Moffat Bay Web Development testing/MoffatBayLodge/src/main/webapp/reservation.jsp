@@ -6,7 +6,6 @@
 <%@ page import="java.math.BigDecimal" %>
 <%@ page import="java.time.LocalDate" %>
 <%@ page import="java.time.temporal.ChronoUnit"%>
-<%@ page import="java.math.BigDecimal" %>
 <jsp:useBean id="database" class="database.databaseInfo" scope="session" />
 <%
 Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
@@ -152,6 +151,8 @@ if ("POST".equalsIgnoreCase(request.getMethod())) {
             <h3 id="summaryRoomName">Select a Room</h3>
 
             <p id="summaryRoomRate">Nightly Rate: --</p>
+            
+            <p id="summaryAvailability">Available Rooms: --</p>
 
             <hr>
 
@@ -203,9 +204,7 @@ const guestDropdown = document.getElementById("guests");
 function updateGuestLimit() {
     const selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
     const maxGuests = parseInt(selectedRoom.dataset.maxGuests);
-
     guestDropdown.innerHTML = "";
-
     for (let i = 1; i <= maxGuests; i++) {
         const option = document.createElement("option");
         option.value = i;
@@ -216,21 +215,8 @@ function updateGuestLimit() {
 }
 
 roomDropdown.addEventListener("change", updateGuestLimit);
-
 // Set initial guest limit
 updateGuestLimit();
-</script>
-<script>
-//This is to force a / for MM/YY for card payment
-document.getElementById("expiration").addEventListener("input", function() {
-    let value = this.value.replace(/\D/g, "");
-
-    if (value.length > 2) {
-        value = value.substring(0, 2) + "/" + value.substring(2, 4);
-    }
-
-    this.value = value;
-});
 </script>
 <script>
 function accountRedirect(select) {
@@ -244,46 +230,36 @@ function accountRedirect(select) {
 <script>
 /* For room image */
 const roomBanner = document.getElementById("roomBanner");
-
 function updateRoomBanner() {
-    const selectedOption =
-        roomDropdown.options[roomDropdown.selectedIndex];
-
+    const selectedOption = roomDropdown.options[roomDropdown.selectedIndex];
     const imagePath = selectedOption.dataset.image;
-
     if (imagePath) {
         roomBanner.src = imagePath;
     }
 }
-
 roomDropdown.addEventListener("change", updateRoomBanner);
-
 // Set the initial image
 updateRoomBanner();
 </script>
 <script>
+//Room Summary javascript
 const summaryRoomName = document.getElementById("summaryRoomName");
 const summaryRoomRate = document.getElementById("summaryRoomRate");
 const summaryCheckIn = document.getElementById("summaryCheckIn");
 const summaryCheckOut = document.getElementById("summaryCheckOut");
 const summaryNights = document.getElementById("summaryNights");
 const summaryTotal = document.getElementById("summaryTotal");
-
 const checkInInput = document.getElementById("date1");
 const checkOutInput = document.getElementById("date2");
 
 function updateRoomSummary() {
-
     // Get selected room
     const selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
-
     const roomName = selectedRoom.dataset.roomName;
     const nightlyRate = parseFloat(selectedRoom.dataset.rate);
-
     // Get selected dates
     const checkIn = checkInInput.value;
     const checkOut = checkOutInput.value;
-
     // Update room information
     summaryRoomName.textContent = roomName || "Select a Room";
 
@@ -305,14 +281,11 @@ function updateRoomSummary() {
         const difference = Math.round(
             (end - start) / 86400000
         );
-
         if (difference > 0) {
             nights = difference;
         }
     }
-
     summaryNights.textContent = nights;
-
     // Calculate total
     const total = Number.isFinite(nightlyRate)
         ? nightlyRate * nights
@@ -320,14 +293,66 @@ function updateRoomSummary() {
 
     summaryTotal.textContent = "$" + total.toFixed(2);
 }
-
 // Update whenever room or dates change
 roomDropdown.addEventListener("change", updateRoomSummary);
 checkInInput.addEventListener("change", updateRoomSummary);
 checkOutInput.addEventListener("change", updateRoomSummary);
-
 // Initial update when page loads
 updateRoomSummary();
+</script>
+
+<script>
+const summaryAvailability = document.getElementById("summaryAvailability");
+async function updateAvailability() {
+    console.log("Checking availability...");
+    const selectedRoom = roomDropdown.options[roomDropdown.selectedIndex];
+    const roomId = selectedRoom.value;
+    const checkIn = checkInInput.value;
+    const checkOut = checkOutInput.value;
+
+    if (!roomId || !checkIn || !checkOut) {
+        summaryAvailability.textContent = "Availability: --";
+        return;
+    }
+    if (checkOut <= checkIn) {
+        summaryAvailability.textContent = "Available Rooms: Invalid dates";
+        return;
+    }
+    try {
+    	const url = "checkAvailability.jsp?roomTypeId=" + encodeURIComponent(roomId) + "&checkIn=" + encodeURIComponent(checkIn) + "&checkOut=" + encodeURIComponent(checkOut);
+
+        console.log("Request URL:", url);
+
+        const response = await fetch(url);
+
+        console.log("Response status:", response.status);
+
+        if (!response.ok) {
+            throw new Error("HTTP error: " + response.status);
+        }
+
+        const availableRooms = await response.text();
+        console.log("Availability response:", availableRooms);
+        console.log("HTTP Status:", response.status);
+
+        console.log("Available rooms:", availableRooms);
+
+        summaryAvailability.textContent =
+            "Available Rooms: " + availableRooms;
+
+    } catch (error) {
+
+        console.error("Availability error:", error);
+
+        summaryAvailability.textContent =
+            "Availability: Unable to check";
+    }
+}
+roomDropdown.addEventListener("change", updateAvailability);
+checkInInput.addEventListener("change", updateAvailability);
+checkOutInput.addEventListener("change", updateAvailability);
+
+updateAvailability();
 </script>
 
 </body>

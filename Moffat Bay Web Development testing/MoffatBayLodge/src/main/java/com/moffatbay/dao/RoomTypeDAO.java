@@ -40,4 +40,36 @@ public class RoomTypeDAO {
 
         return rooms;
     }
+    
+    public Integer getAvailableRooms(Integer roomTypeId, String checkIn, String checkOut) throws SQLException {
+
+        String sql = """
+            SELECT rt.room_availability - COUNT(r.reservation_id)
+                AS available_rooms
+            FROM Room_Types rt
+            LEFT JOIN Reservations r
+                ON r.room_type_id = rt.room_type_id
+                AND r.reservation_status IN ('Pending', 'Confirmed')
+                AND r.check_in_date < ?
+                AND r.check_out_date > ?
+            WHERE rt.room_type_id = ?
+            GROUP BY rt.room_availability
+            """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, checkOut);
+            stmt.setString(2, checkIn);
+            stmt.setInt(3, roomTypeId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("available_rooms");
+                }
+            }
+        }
+
+        return 0;
+    }
 }
