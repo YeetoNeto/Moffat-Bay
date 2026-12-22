@@ -731,7 +731,7 @@ main li {
 .cancelled-overlay {
     position: absolute;
     top:50%;
-    left: 5.5%;
+    left: 4.5%;
     transform: translate(-50%, -50%) rotate(-30deg);
     color: #A64B45;
     border: 4px solid #34312D;
